@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Analysis Report · CareerSync AI{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">RESUME INTELLIGENCE REPORT</div><h1>Your readiness report</h1><p class="muted">{{ record.target_role }} · {{ record.filename }} · {{ record.created_at.strftime('%d %b %Y') }}</p></div><a class="btn secondary" href="{{ url_for('main.dashboard') }}">← Dashboard</a></div>
+<section class="result-hero panel">
+  <div><div class="eyebrow">ROLE MATCH SCORE</div><div class="result-score">{{ record.score }}<small>%</small></div><p class="muted">Based on the role skills detected in the uploaded resume.</p></div>
+  <div class="result-summary"><div class="summary-stat"><b>{{ matched|length }}</b><span>Matched skills</span></div><div class="summary-stat"><b>{{ missing|length }}</b><span>Skills to build</span></div><div class="summary-stat"><b>{{ required|length }}</b><span>Role requirements</span></div></div>
+</section>
+<div class="two-col">
+  <section class="panel"><div class="eyebrow">STRENGTHS</div><h2>Skills found in your resume</h2>{% if matched %}<div class="skill-list">{% for s in matched %}<span class="skill good-skill">✓ {{ s }}</span>{% endfor %}</div>{% else %}<p class="muted">No role-specific skills were matched. Add relevant skills only if you genuinely have them.</p>{% endif %}<h3 class="subhead">All detected keywords</h3><div class="skill-list">{% for s in found %}<span class="skill">{{ s }}</span>{% else %}<span class="muted">No supported skill keywords detected.</span>{% endfor %}</div></section>
+  <section class="panel"><div class="eyebrow">DEVELOPMENT AREAS</div><h2>Your learning roadmap</h2>{% if missing %}<ol class="roadmap">{% for s in missing %}<li><b>{{ s }}</b><span>{{ roadmap_text(s) if false else "Study the fundamentals, complete one small practical exercise, and add a verified project to your portfolio." }}</span></li>{% endfor %}</ol>{% else %}<p class="muted">Great! All listed role skills were detected. Practise interview questions and build projects to strengthen evidence.</p>{% endif %}</section>
+</div>
+<div class="notice"><b>Important:</b> This is a keyword-based academic prototype, not an automated hiring decision. A skill may be missed if it is written using a different phrase. Verify the report and never add skills you do not possess.</div>
+{% endblock %}

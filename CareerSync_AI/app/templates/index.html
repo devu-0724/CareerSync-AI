@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">AI-ASSISTED CAREER READINESS</div>
+    <h1>Turn your skills into<br><span>career opportunities.</span></h1>
+    <p>Analyze your resume, understand your skill gaps and follow a practical roadmap to prepare for your target job role.</p>
+    <div class="hero-actions"><a class="btn primary" href="{{ url_for('main.register') }}">Start your journey</a><a class="btn secondary" href="{{ url_for('main.login') }}">Explore demo</a></div>
+    <div class="trust-note">For students · faculty mentors · placement cells</div>
+  </div>
+  <div class="hero-card">
+    <div class="card-top"><span>READINESS OVERVIEW</span><span class="live-dot">● DEMO</span></div>
+    <div class="score-ring"><strong>72%</strong><small>Readiness</small></div>
+    <div class="mini-bars"><div><span>Excel</span><b class="good"></b></div><div><span>SQL</span><b class="good w80"></b></div><div><span>Python</span><b class="mid w55"></b></div><div><span>Power BI</span><b class="low w25"></b></div></div>
+    <p class="muted small">Illustrative sample only — actual results are calculated from an uploaded resume.</p>
+  </div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><div class="feature-icon">01</div><h3>Resume intelligence</h3><p>Extract skill keywords from PDF, DOCX and TXT resumes.</p></article>
+  <article class="feature"><div class="feature-icon">02</div><h3>Skill-gap analysis</h3><p>Compare detected skills with selected job-role requirements.</p></article>
+  <article class="feature"><div class="feature-icon">03</div><h3>Learning roadmap</h3><p>Get focused next steps based on the skills missing from your resume.</p></article>
+</section>
+{% endblock %}
